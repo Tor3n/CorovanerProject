@@ -28,6 +28,10 @@ sheet and empty assembly carry the later straight-edge direction.
 - On the left, place two rows of four buttons above the character and middle
   content panels. The first row switches Stats, Perks, Skills and Ancestry in
   the middle panel; the second row remains blank for later use.
+- Creator spacing correction, 2026-12-05: use equal horizontal and vertical gaps
+  between these buttons and the same inset from their surrounding frame. Runtime
+  uses one 8-pixel gap in concept coordinates and trims unequal transparent sprite
+  margins so the dark and enamel buttons have matching visible spacing.
 - Give the persistent character preview and middle content panel separate
   blank enamel header plates. Perks use checkboxes without a Select perk button;
   the Appearance button and the old stat summary above the preview are removed.
@@ -40,12 +44,39 @@ sheet and empty assembly carry the later straight-edge direction.
 - Keep labels live: **Manrope**, amber `#D5A451` on dark surfaces and espresso
   `#21160B` on enamel. Generated lettering is only a visual approximation.
 
-## Latest runtime use — 2026-11-24
+## Latest runtime use — 2026-12-05
+
+The creator supplied a corrected 1672 × 941 runtime inner rim and requested another
+fit against the empty assembly. The new image is scaled as one continuous surface
+to the 1920 × 1080 menu canvas. The old source-grid remapping is removed; it shifted
+the corrected dividers out from under the controls. This does not alter the historic
+1671 × 941 concept PNG in this directory.
+
+Current implementation enlarges the header and category plates, aligns the vent
+and illustration inside their openings, and fills the footer slots with 58-pixel-high
+rounded buttons. The new runtime button asset is a byte-identical import of the
+existing extracted footer-left button, including its end hardware. The supplied
+transparent left/right hinges replace the previous opaque crop. See
+[runtime asset notes](../../../../assets/ui/Menus/README.md).
+
+These changes retain the menu-only mockup, live Manrope labels, shared protagonist,
+and uniform display scaling. They establish no character rules or campaign content.
+
+Runtime captures from this correction:
+[populated screen](character-creation-runtime.png) and
+[blank hardware layers](character-creation-runtime-hardware.png).
+These are implementation evidence, not new creative references.
+Verified with `./gradlew test lwjgl3:characterCreationSmoke lwjgl3:menuPreviewSmoke`;
+the creation smoke covers navigation, live name text, placeholder actions, shared
+model ownership and captures at 1920 × 1080, 1280 × 720 and 2560 × 1080.
+
+## Earlier runtime direction — 2026-11-24
 
 The creator explicitly requested the inner-rim artwork itself after rejecting
-procedural approximations. A byte-identical runtime copy is now loaded through
-AssetManager. Its texture regions map the existing openings to the live menu.
-This supersedes the bitmap exclusion described in the historical notes below.
+procedural approximations. A byte-identical runtime copy was loaded through
+AssetManager, using texture regions to map its openings to the live menu.
+This superseded the bitmap exclusion described in the historical notes below;
+the December correction above supersedes that particular copy and mapping.
 
 ## Scope and validation
 

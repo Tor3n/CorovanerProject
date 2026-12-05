@@ -21,6 +21,16 @@ For a substantial feature, keep a short task note or PR explanation with:
 
 ## Current implementation facts
 
+**Creator-directed assembly fit, 2026-12-05:** use the newly corrected runtime
+inner rim and fit the current UI to the empty assembly, including larger button
+artwork where needed. Runtime now scales that complete 1672 × 941 image to the
+menu canvas instead of applying the old concept's grid mapping. Header/category
+plates and the illustration are realigned; rounded footer buttons use the existing
+concept-extracted artwork at full slot height. The supplied transparent hinge
+cutouts are used on their respective rails. This is a menu presentation correction;
+the campaign and placeholder action scope are unchanged. See
+[asset and provenance notes](../../assets/ui/Menus/README.md).
+
 **Latest creator correction, 2026-11-24:** character creation must use the actual
 `character-creation-inner-rim.png`, adapted and inserted into the screen.
 This supersedes the earlier exclusion of that bitmap and procedural substitutes.

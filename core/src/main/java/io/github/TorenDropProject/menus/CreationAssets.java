@@ -7,7 +7,6 @@ import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 /** Shared creation hardware; header rivets and vent preserve the selected reference detail. */
 public final class CreationAssets {
@@ -15,16 +14,18 @@ public final class CreationAssets {
     public static final String RIM = MenuAssets.ROOT + "03-metal-rim.png";
     public static final String INNER_RIM = MenuAssets.ROOT + "character-creation-inner-rim.png";
     public static final String STEEL = MenuAssets.ROOT + "character-creation-steel.png";
-    public static final String HINGE = MenuAssets.ROOT + "character-creation-hinge.png";
+    public static final String LEFT_HINGE = MenuAssets.ROOT + "03-hinge-left-bottom.png";
+    public static final String RIGHT_HINGE = MenuAssets.ROOT + "05-hinge-right-middle.png";
     public static final String PAINTING = MenuAssets.ROOT + "character-creation-painting.png";
     public static final String VENT = MenuAssets.ROOT + "character-creation-vent.png";
     public static final String RIVET = MenuAssets.ROOT + "character-creation-rivet.png";
     public static final String CORNER_RIVET = MenuAssets.ROOT + "character-creation-corner-rivet.png";
+    public static final String FOOTER_BUTTON = MenuAssets.ROOT + "character-creation-footer-button.png";
     private final Texture sheet;
     public final TextureRegion outerRim, steel, painting, innerRim, cornerRivet;
     public final Drawable inputWell, footerButton, scrollTrack;
     public final Drawable enamelHeader, smallHeader, darkTab, enamelTab, darkRow, enamelRow, scrollThumb;
-    public final TextureRegion vent, counter, selector, selection, unchecked, checked, hinge, rivet;
+    public final TextureRegion vent, counter, selector, selection, unchecked, checked, leftHinge, rightHinge, rivet;
 
     public static void queue(AssetManager assets) {
         TextureParameter parameter = new TextureParameter();
@@ -35,11 +36,13 @@ public final class CreationAssets {
         assets.load(RIM, Texture.class, parameter);
         assets.load(INNER_RIM, Texture.class, parameter);
         assets.load(STEEL, Texture.class, parameter);
-        assets.load(HINGE, Texture.class, parameter);
+        assets.load(LEFT_HINGE, Texture.class, parameter);
+        assets.load(RIGHT_HINGE, Texture.class, parameter);
         assets.load(PAINTING, Texture.class, parameter);
         assets.load(VENT, Texture.class, parameter);
         assets.load(RIVET, Texture.class, parameter);
         assets.load(CORNER_RIVET, Texture.class, parameter);
+        assets.load(FOOTER_BUTTON, Texture.class, parameter);
     }
 
     public CreationAssets(AssetManager assets) {
@@ -50,11 +53,18 @@ public final class CreationAssets {
         innerRim = new TextureRegion(assets.get(INNER_RIM, Texture.class));
         enamelHeader = scaledPatch(435, 676, 690, 80, 18, .65f);
         smallHeader = scaledPatch(22, 676, 394, 80, 18, .65f);
-        darkTab = row(26, 897, 389, 86);
-        enamelTab = row(442, 898, 391, 86);
+        // Exclude unequal transparent sheet margins so visible tab edges share the grid spacing.
+        darkTab = row(28, 898, 382, 82);
+        enamelTab = row(443, 899, 385, 79);
         darkRow = scaledPatch(26, 897, 389, 86, 16, .70f);
         enamelRow = scaledPatch(442, 898, 391, 86, 16, .70f);
-        footerButton = scaledPatch(546, 791, 268, 75, 30, .72f);
+        // The concept's full-height rounded key, with caps and fasteners kept intact.
+        NinePatch footer = new NinePatch(new TextureRegion(assets.get(FOOTER_BUTTON, Texture.class)), 40, 40, 0, 0);
+        footer.scale(1920f / 1672, 1080f / 941);
+        NinePatchDrawable footerDrawable = new NinePatchDrawable(footer);
+        footerDrawable.setMinSize(0, 0);
+        footerDrawable.setPadding(0, 0, 0, 0);
+        footerButton = footerDrawable;
         inputWell = scaledPatch(58, 797, 215, 57, 12, .65f);
         scrollTrack = scaledPatch(1045, 782, 96, 98, 22, .25f);
         scrollThumb = scaledPatch(1164, 781, 98, 99, 20, .30f);
@@ -66,7 +76,8 @@ public final class CreationAssets {
         selection = region(546, 791, 268, 75);
         unchecked = region(1045, 782, 96, 98);
         checked = region(1164, 781, 98, 99);
-        hinge = new TextureRegion(assets.get(HINGE, Texture.class));
+        leftHinge = new TextureRegion(assets.get(LEFT_HINGE, Texture.class));
+        rightHinge = new TextureRegion(assets.get(RIGHT_HINGE, Texture.class));
     }
 
     private TextureRegion region(int x, int y, int width, int height) {

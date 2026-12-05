@@ -2,6 +2,7 @@ package io.github.TorenDropProject.screens.GUIs;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -85,15 +86,16 @@ public final class CharacterCreationGUI extends MenuPage {
             rivet.setName("creation-outer-rivet-" + corner);
             decor(rivet, corner % 2 == 0 ? 8 : 1624, corner < 2 ? 8 : 892, 40, 40);
         }
-        for (float y : new float[] {120, 325, 752}) hinge(9, y);
-        for (float y : new float[] {135, 355, 530, 752}) hinge(1632, y);
+        for (float y : new float[] {124, 329, 756}) hinge(kit.leftHinge, 7, y, 32);
+        for (float y : new float[] {140, 363}) hinge(kit.rightHinge, 1621, y, 27);
+        for (float y : new float[] {528, 751}) hinge(kit.rightHinge, 1630, y, 34);
         notice = label("", "accent");
     }
 
-    private void hinge(float x, float y) {
-        Image image = new Image(kit.hinge);
+    private void hinge(TextureRegion artwork, float x, float y, float width) {
+        Image image = new Image(artwork);
         image.setName("creation-hinge-" + (int)x + "-" + (int)y);
-        decor(image, x, y, 30, 75);
+        decor(image, x, y, width, width * artwork.getRegionHeight() / artwork.getRegionWidth());
     }
 
     private Group layer(String name) {
@@ -112,10 +114,10 @@ public final class CharacterCreationGUI extends MenuPage {
     }
 
     private void header() {
-        enamelHeader("title", kit.enamelHeader, 61, 40, 455, 48);
-        Label title = text("Create character", theme.creationTitle, MenuTheme.ESPRESSO, 80, 39, 418, 47, Align.center);
+        enamelHeader("title", kit.enamelHeader, 61, 27, 457, 65);
+        Label title = text("Create character", theme.creationTitle, MenuTheme.ESPRESSO, 80, 33, 418, 50, Align.center);
         title.setFontScale(.86f);
-        text("Name", theme.creationHeading, MenuTheme.AMBER, 548, 36, 78, 40, Align.left);
+        text("Name", theme.creationHeading, MenuTheme.AMBER, 548, 39, 78, 40, Align.left);
         TextField.TextFieldStyle style = new TextField.TextFieldStyle(theme.skin.get(TextField.TextFieldStyle.class));
         style.font = theme.creationHeading;
         style.background = inputBackground;
@@ -130,26 +132,32 @@ public final class CharacterCreationGUI extends MenuPage {
                 if (previewName != null) previewName.setText(characterName.isEmpty() ? "Protagonist" : characterName);
             }
         });
-        at(name, 633, 40, 373, 47);
-        text("Sex", theme.creationHeading, MenuTheme.AMBER, 1038, 36, 60, 40, Align.left);
-        decor(new Image(kit.selector), 1094, 39, 280, 48);
-        decor(new Image(kit.selection), 1236, 43, 131, 39);
-        button("Female", "Female", theme.fill(Color.CLEAR), false, 1098, 41, 134, 43, null);
-        button("Male", "Male", theme.fill(Color.CLEAR), true, 1234, 41, 134, 43, null);
+        at(name, 633, 32, 373, 53);
+        text("Sex", theme.creationHeading, MenuTheme.AMBER, 1038, 39, 60, 40, Align.left);
+        decor(new Image(kit.selector), 1094, 32, 280, 54);
+        decor(new Image(kit.selection), 1236, 36, 131, 46);
+        button("Female", "Female", theme.fill(Color.CLEAR), false, 1098, 36, 134, 46, null);
+        button("Male", "Male", theme.fill(Color.CLEAR), true, 1234, 36, 134, 46, null);
     }
 
     private void categories() {
         String[] categories = {"Stats", "Perks", "Skills", "Ancestry"};
+        // Inside edges of the mounting frame, in concept coordinates.
+        float left = 37, top = 102, width = 928, height = 113;
+        float gap = 4;
+        float buttonWidth = (width - gap * (categories.length + 1)) / categories.length;
+        float buttonHeight = (height - gap * 3) / 2;
         for (int i = 0; i < categories.length; i++) {
-            float x = 43 + i * 233.5f;
+            float x = left + gap + i * (buttonWidth + gap);
             button(categories[i], categories[i], i == 1 ? kit.enamelTab : kit.darkTab, i == 1,
-                x, 103, 219.5f, 48, null);
-            button("Reserved category " + (i + 1), "", kit.darkTab, false, x, 165, 219.5f, 50, null);
+                x, top + gap, buttonWidth, buttonHeight, null);
+            button("Reserved category " + (i + 1), "", kit.darkTab, false,
+                x, top + buttonHeight + gap * 2, buttonWidth, buttonHeight, null);
         }
     }
 
     private void preview() {
-        enamelHeader("portrait", kit.smallHeader, 41, 228, 317, 48);
+        enamelHeader("portrait", kit.smallHeader, 39, 226, 318, 50);
         previewName = text(characterName.isEmpty() ? "Protagonist" : characterName, theme.creationHeading, MenuTheme.ESPRESSO,
             66, 232, 267, 38, Align.center);
         previewName.setEllipsis(true);
@@ -165,7 +173,7 @@ public final class CharacterCreationGUI extends MenuPage {
     }
 
     private void perks() {
-        enamelHeader("perks", kit.enamelHeader, 374, 229, 586, 57);
+        enamelHeader("perks", kit.enamelHeader, 371, 226, 592, 59);
         text("Perks", theme.creationHeading, MenuTheme.ESPRESSO, 403, 238, 100, 36, Align.left);
         text("Choose 00", theme.creationBody, MenuTheme.ESPRESSO, 501, 240, 166, 32, Align.left);
         String[] names = {"Pathfinder", "Steady hands", "Hardy", "Silver tongue", "Scavenger", "Field medic"};
@@ -198,9 +206,15 @@ public final class CharacterCreationGUI extends MenuPage {
         points("Perk points", 211);
         Image vent = new Image(kit.vent);
         vent.setName("creation-vent");
-        decor(vent, 975, 305, 278, 150);
+        decor(vent, 979, 305, 279, 150);
         // Supporting travel illustration; not a gameplay-map reference.
-        detail(new Image(kit.painting), 1278, 119, 334, 319);
+        // Crop vertically to fill the opening without distorting the painting.
+        int height = Math.round(kit.painting.getRegionWidth() * 338f / 350f);
+        TextureRegion artwork = new TextureRegion(kit.painting, 0,
+            (kit.painting.getRegionHeight() - height) / 2, kit.painting.getRegionWidth(), height);
+        Image painting = new Image(artwork);
+        painting.setName("creation-painting");
+        detail(painting, 1273, 110, 350, 338);
     }
 
     private void points(String title, float y) {
@@ -232,10 +246,11 @@ public final class CharacterCreationGUI extends MenuPage {
     }
 
     private void footer() {
-        button("Back", "Back", kit.footerButton, true, 56, 858, 238, 40, () -> menus.back());
-        button("Reset", "Reset", kit.footerButton, true, 728, 858, 216, 40, null);
-        button("Begin journey", "Begin journey", kit.footerButton, true, 1372, 858, 247, 40, null).padLeft(40);
-        decor(new Image(theme.components.region("lamp-off")), 1380, 862, 32, 32);
+        button("Back", "Back", kit.footerButton, true, 57, 858, 239, 58, () -> menus.back());
+        button("Reset", "Reset", kit.footerButton, true, 727, 858, 224, 58, null);
+        button("Begin journey", "Begin journey", kit.footerButton, true, 1372, 858, 248, 58, null)
+            .padLeft(45 * SCALE_X).padRight(18 * SCALE_X);
+        decor(new Image(theme.components.region("lamp-off")), 1377, 864, 43, 43);
     }
 
     private void glyph(MenuGlyph.Kind kind, Color color, float x, float y, float width, float height) {
