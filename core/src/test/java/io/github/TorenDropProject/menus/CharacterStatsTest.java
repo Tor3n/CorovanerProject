@@ -1,17 +1,12 @@
 package io.github.TorenDropProject.menus;
 
-import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.utils.Json;
 import io.github.TorenDropProject.assets.FrontierCatalog;
 import org.junit.Test;
-import java.io.File;
 import static org.junit.Assert.*;
 
 public class CharacterStatsTest {
     private FrontierCatalog catalog() {
-        File file = new File("../assets/data/frontier.json");
-        if (!file.exists()) file = new File("assets/data/frontier.json");
-        return new Json().fromJson(FrontierCatalog.class, new FileHandle(file));
+        return TestCatalog.create();
     }
     @Test public void matchingBackgroundAndCallingTrainOnlyOnce() {
         CharacterRecord c = new CharacterRecord(); c.standardArray();

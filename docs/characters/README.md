@@ -2,7 +2,8 @@
 
 The active character is now the [animated protagonist](Protoganist/README.md):
 a textured 22-bone humanoid with fixed gripping hands, idle/walk/run clips,
-equipment sockets, and a GLB asset shared by battle and character preview.
+equipment sockets, and the GLB asset retained for character preview. Normal startup
+preloads this asset; gameplay journey routes are currently unavailable.
 There are no finger bones. The editable Blender source, review views and
 export validation are documented beside the model.
 
@@ -11,13 +12,11 @@ export validation are documented beside the model.
 The earlier static testing character follows the blue suit in
 [`reference/ref.jpg`](../../reference/ref.jpg): leaner human proportions, visible
 face and short hair, muted blue clothing with yellow trim, small wrist terminal,
-and utility boots. The previous masked ranger remains in `assets/models/ranger`
-as an earlier prototype. Neither OBJ is the active player model now.
+and utility boots. The old vault-dweller and masked-ranger runtime assets were removed on
+2026-11-22. The following images and measurements are historical records.
 
 ![Vault suit](vault-front.png)
 
-- [OBJ](../../assets/models/vault_dweller/vault_dweller.obj)
-- [MTL — keep beside the OBJ](../../assets/models/vault_dweller/vault_dweller.mtl)
 - [Rear view](vault-back.png)
 - [Architecture and staged migration plan](architecture.md)
 

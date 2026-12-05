@@ -21,6 +21,45 @@ For a substantial feature, keep a short task note or PR explanation with:
 
 ## Current implementation facts
 
+**Latest creator correction, 2026-11-24:** character creation must use the actual
+`character-creation-inner-rim.png`, adapted and inserted into the screen.
+This supersedes the earlier exclusion of that bitmap and procedural substitutes.
+Runtime keeps a byte-identical asset copy and adapts its panel boundaries using
+texture regions; the source artwork, alpha and fasteners remain intact.
+
+
+**Creator-directed content reset, 2026-11-22:** remove the campaign data and
+disable New journey, while retaining the map and assets needed by
+`previewCharacter`. Basic startup assets must still load through AssetManager,
+including dependencies previously reached through FrontierCatalog. Current
+implementation keeps `mountinPass`, its six tilesets/textures, and the protagonist
+GLB; normal startup opens the menu with journey actions disabled. Settings,
+Credits, and Quit remain available. This resets prototype content without changing
+the long-term creative requirements or treating the retained map as a design target.
+
+**Later creator direction, 2026-11-22:** replace New journey with Create character
+and implement the supplied [character-creation concept](../menus/concepts/Char_cheation_screen/README_char-creation.md)
+as a reusable UI mockup. Use the existing protagonist in a neutral stance, allow
+00 point values, and let controls print `developing`. This supersedes the disabled
+New journey button only; campaign data and play remain unavailable. The screen
+reveals no later-game progression and establishes no perk or character rules.
+A subsequent visual correction selects **character-creation-empty-assembly.png**
+as the primary reference, removes rivets, and requires inspection of the separate
+UI layers. The defective inner-rim grid is superseded by individually placed
+surrounds. See [implementation and review](../menus/character-creation.md).
+
+**Creator direction, 2026-11-24:** implement the creation-menu asset corrections
+and use a single hinge matching the empty assembly's bottom-right hinge exactly.
+That selected hinge retains its reference hardware details; this is a scoped
+exception to the previous rivet-removal direction. Runtime uses one lossless
+reference crop for all six hinges. The other surfaces initially remained rivet-free.
+The creator subsequently requested rivets on the white enamel headers, removal of
+perk search, restoration of the missing right-side hinge, and the concept vent.
+Those header and vent fasteners are now explicit exceptions; unrelated surfaces
+retain their previous treatment.
+
+The following inventory describes the earlier playable prototype.
+
 Baseline inspected: `main` at `58a32a3e65dfa4a66192b90e52bfe71b1b77ba2b`,
 2026-10-21. This is an engineering inventory for planning changes. The creator
 rejected the existing map material and travel interface as design references;

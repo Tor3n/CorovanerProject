@@ -35,12 +35,9 @@ public final class MainScreenGUI extends MenuPage {
         addPainting(table, "terminal-rim", theme.terminal.rim);
 
         TerminalButton resume = action(table, 0, "Continue journey", () -> menus.root(MenuId.TRAVEL));
-        resume.setDisabled(menus.journey == null);
-        action(table, 1, "New journey", () -> {
-            if (menus.journey == null) menus.open(MenuId.CREATE);
-            else confirm("Start a new journey?", "Your current journey will be replaced when you finish creating a new character. Save it first if you want to return.", () -> menus.open(MenuId.CREATE));
-        });
-        action(table, 2, "Load journey", () -> menus.slots(false));
+        resume.setDisabled(!menus.journeysAvailable() || menus.journey == null);
+        action(table, 1, "Create character", () -> menus.open(MenuId.CREATE));
+        action(table, 2, "Load journey", () -> menus.slots(false)).setDisabled(!menus.journeysAvailable());
         action(table, 3, "Settings", () -> menus.open(MenuId.SETTINGS));
         action(table, 4, "Credits", () -> menus.open(MenuId.CREDITS));
         action(table, 5, "Quit to desktop", this::quit);
@@ -77,7 +74,8 @@ public final class MainScreenGUI extends MenuPage {
     }
 
     private void quit() {
-        confirm("Leave the frontier?", "Unsaved journey progress will be lost.", () -> Gdx.app.exit());
+        confirm("Quit to desktop?", menus.journey == null ? "Close Corovaner?" : "Unsaved journey progress will be lost.",
+            () -> Gdx.app.exit());
     }
     @Override protected float dialogScale() { return 1.5f; }
     @Override public void back() { quit(); }

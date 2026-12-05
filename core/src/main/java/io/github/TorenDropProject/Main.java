@@ -8,13 +8,12 @@ import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import net.mgsx.gltf.scene3d.scene.SceneAsset;
-import io.github.TorenDropProject.assets.FrontierCatalog;
+import io.github.TorenDropProject.assets.CharacterPreviewAssets;
 import io.github.TorenDropProject.characters.CharacterDefinition;
 import io.github.TorenDropProject.characters.CharacterFactory;
 import io.github.TorenDropProject.world.WorldSceneFactory;
 import com.badlogic.gdx.utils.ScreenUtils;
 import io.github.TorenDropProject.assets.SplashScreenAssetLoader;
-import io.github.TorenDropProject.screens.BattleScreen;
 import io.github.TorenDropProject.screens.development.CharacterPreviewScreen;
 import io.github.TorenDropProject.screens.ScreenManager;
 import io.github.TorenDropProject.menus.*;
@@ -37,6 +36,8 @@ public class Main implements ApplicationListener {
     Cursor arrowCursor;
     MenuTheme menuTheme;
     MenuController menus;
+    private io.github.TorenDropProject.screens.development.MenuPreviewBuilder menuPreview;
+    private final boolean characterPreview = Boolean.getBoolean("corovaner.characterPreview");
 
     public Main(int w, int h){
         screenW = w;
@@ -59,13 +60,11 @@ public class Main implements ApplicationListener {
     private boolean postloaded(){
         createCursors();
 
-        CharacterDefinition definition = CharacterDefinition.PROTAGONIST;
-        CharacterFactory factory = new CharacterFactory(definition, assetManager.get(definition.modelPath, SceneAsset.class));
-        boolean previewMode = Boolean.getBoolean("corovaner.characterPreview");
-        WorldSceneFactory scenes = new WorldSceneFactory(assetManager, factory);
-        FrontierCatalog catalog = assetManager.get(FrontierCatalog.PATH, FrontierCatalog.class);
-        if (previewMode) {
-            CharacterPreviewScreen preview = new CharacterPreviewScreen(scenes.create(catalog.destination("pass").worldMap, false));
+        if (characterPreview) {
+            CharacterDefinition definition = CharacterDefinition.PROTAGONIST;
+            CharacterFactory factory = new CharacterFactory(definition, assetManager.get(definition.modelPath, SceneAsset.class));
+            WorldSceneFactory scenes = new WorldSceneFactory(assetManager, factory);
+            CharacterPreviewScreen preview = new CharacterPreviewScreen(scenes.create(CharacterPreviewAssets.WORLD_MAP, false));
             screenManager.addGameScreen("CharacterPreview", preview);
             screenManager.setScreen(preview);
             return true;
@@ -73,13 +72,13 @@ public class Main implements ApplicationListener {
 
         menuTheme = new MenuTheme(assetManager);
         GameSettings settings = new GameSettings(Gdx.app.getPreferences("corovaner.settings"));
-        menus = new MenuController(screenManager, catalog,
-            new JourneyStore(Gdx.app.getPreferences("corovaner.journeys"), catalog), settings);
+        menus = new MenuController(screenManager, settings);
         settings.apply(settings.fullscreen, settings.vsync, settings.largerText, settings.decorations);
-        MenuRegistry.register(menus, menuTheme);
-        BattleScreen battleScreen = new BattleScreen(scenes, menus, menuTheme);
-        screenManager.addGameScreen("BattleScreen", battleScreen);
+        MenuRegistry.register(menus, menuTheme, assetManager.get(CharacterDefinition.PROTAGONIST.modelPath, SceneAsset.class));
         menus.root(MenuId.MAIN);
+        if (Boolean.getBoolean("corovaner.menuPreview")) {
+            menuPreview = new io.github.TorenDropProject.screens.development.MenuPreviewBuilder(screenManager);
+        }
 
         return true;
     }
@@ -87,6 +86,7 @@ public class Main implements ApplicationListener {
     @Override
     public void resize(int width, int height) {
         screenManager.resize(width, height);
+        if (menuPreview != null) menuPreview.resize(width, height);
     }
 
     @Override
@@ -94,6 +94,7 @@ public class Main implements ApplicationListener {
         preload();
         if(postLoadedComplete){
             screenManager.render(Gdx.graphics.getDeltaTime());
+            if (menuPreview != null) menuPreview.render(Gdx.graphics.getDeltaTime());
         }
     }
 
@@ -120,6 +121,7 @@ public class Main implements ApplicationListener {
 
     @Override
     public void dispose() {
+        if (menuPreview != null) menuPreview.dispose();
         screenManager.dispose();
         if (arrowCursor != null) {
             arrowCursor.dispose();

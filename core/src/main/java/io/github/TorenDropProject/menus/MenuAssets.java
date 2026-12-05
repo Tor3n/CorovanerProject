@@ -23,6 +23,7 @@ public final class MenuAssets {
         assets.load(CURSOR, Pixmap.class);
         CoffeeEnamelAssets.queue(assets);
         TerminalMenuAssets.queue(assets);
+        CreationAssets.queue(assets);
 
         InternalFileHandleResolver resolver = new InternalFileHandleResolver();
         assets.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
@@ -33,6 +34,10 @@ public final class MenuAssets {
         queueFont(assets, "heading", "Manrope-SemiBold.ttf", 34);
         queueFont(assets, "title", "Manrope-SemiBold.ttf", 66);
         queueFont(assets, "terminal-button", "Manrope-SemiBold.ttf", 68);
+        queueFont(assets, "creation-body", "Manrope-Regular.ttf", 21);
+        queueFont(assets, "creation-heading", "Manrope-SemiBold.ttf", 26);
+        queueFont(assets, "creation-title", "Manrope-SemiBold.ttf", 54);
+        queueFont(assets, "creation-counter", "Manrope-Regular.ttf", 46);
     }
 
     /** AssetManager key for a generated size, distinct from the source TTF. */

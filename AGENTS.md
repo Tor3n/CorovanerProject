@@ -31,6 +31,8 @@ This is a Java 11 libGDX project split into two Gradle modules:
 
 Use the checked-in Gradle wrapper from the repository root (use `gradlew.bat` on Windows):
 
+- `./gradlew lwjgl3:previewMenus` launches the Menus preview builder over the active game menus. Use its element toggles, incremental reveal, and clean F12 captures when reviewing final menu assembly; F9 hides the inspector. See `docs/menus/README.md`.
+- `./gradlew lwjgl3:menuPreviewSmoke` checks preview navigation, visibility controls, and captures in a real GL context.
 - `./gradlew lwjgl3:run` launches the desktop game with `assets/` as its working directory.
 - `./gradlew build` compiles all modules and creates their archives.
 - `./gradlew test` runs all configured unit tests; core tests cover world coordinates, camera picking, movement/input, and model ownership.
@@ -62,6 +64,16 @@ Preserve asset filename case because lookups can be case-sensitive across platfo
 Before creating, editing, simplifying, posing, or exporting a 3D model, read and follow [docs/modelling.md](docs/modelling.md). Preserve the editable source, validate proportions around the body's actual centerline with measured overlays and multiple views, and distinguish stored geometry from modifier output. For substantial anatomy or pose changes, follow the guide's independent critic review workflow. Keep compact exports separate and verify them after reloading.
 
 ## Architecture Overview
+
+Current content scope (2026-11-22): normal startup opens the menu with Create
+character available as a UI mockup; Continue and Load journey remain disabled. The campaign catalog and other gameplay
+content have been removed. `CharacterPreviewAssets` still preloads the retained
+`mountinPass` map, its six tilesets/textures, and the protagonist through the central
+AssetManager in both launch modes. `lwjgl3:previewCharacter` must remain functional
+without a campaign catalog. Settings, Credits, and Quit remain available. The
+creation screen reuses the neutral protagonist model in an isolated UI render target,
+with placeholder actions and no campaign. The gameplay systems below are retained
+infrastructure, not active menu routes.
 
 The project is a modular desktop game with a screen-oriented core and an Entity Component System (ECS) for gameplay. `Lwjgl3Launcher` is the platform entry point; keep it limited to window and JVM setup. `Main` is the composition root: it owns shared libGDX services, queues startup assets, constructs the Ashley `Engine`, registers systems, creates screens, and delegates the frame loop to `ScreenManager`.
 

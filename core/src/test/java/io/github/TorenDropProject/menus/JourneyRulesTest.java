@@ -1,12 +1,9 @@
 package io.github.TorenDropProject.menus;
 
 import com.badlogic.gdx.Preferences;
-import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.utils.Json;
 import io.github.TorenDropProject.assets.FrontierCatalog;
 import org.junit.Before;
 import org.junit.Test;
-import java.io.File;
 import java.lang.reflect.Proxy;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,9 +13,7 @@ public class JourneyRulesTest {
     private FrontierCatalog catalog;
     private CharacterRecord character;
     @Before public void setUp() {
-        File file = new File("../assets/data/frontier.json");
-        if (!file.exists()) file = new File("assets/data/frontier.json");
-        catalog = new Json().fromJson(FrontierCatalog.class, new FileHandle(file));
+        catalog = TestCatalog.create();
         character = new CharacterRecord(); character.name = "Mara";
     }
     @Test public void pointBuyChargesHigherScoresAndRejectsOverspending() {

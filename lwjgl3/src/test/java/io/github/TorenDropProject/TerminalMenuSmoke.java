@@ -18,9 +18,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.TimeUtils;
-import io.github.TorenDropProject.menus.CharacterRecord;
 import io.github.TorenDropProject.menus.CoffeeEnamelAssets;
-import io.github.TorenDropProject.menus.Journey;
+import io.github.TorenDropProject.assets.CharacterPreviewAssets;
+import io.github.TorenDropProject.assets.FrontierCatalog;
+import io.github.TorenDropProject.characters.CharacterDefinition;
 import io.github.TorenDropProject.menus.MenuId;
 import io.github.TorenDropProject.menus.MenuAssets;
 import io.github.TorenDropProject.menus.MenuTheme;
@@ -35,7 +36,6 @@ public final class TerminalMenuSmoke extends Main {
     private final long started = TimeUtils.nanoTime();
     private int frames;
     private int step;
-    private Journey originalJourney;
 
     private TerminalMenuSmoke() { super(1920, 1080); }
 
@@ -65,17 +65,22 @@ public final class TerminalMenuSmoke extends Main {
         switch (step++) {
             case 0:
                 checkComponents();
+                require(assetManager.isLoaded(CharacterPreviewAssets.WORLD_MAP), "Basic preview map was not preloaded");
+                require(assetManager.isLoaded(CharacterDefinition.PROTAGONIST.modelPath), "Basic character was not preloaded");
+                require(!assetManager.isLoaded(FrontierCatalog.PATH), "Removed campaign catalog was loaded");
+                require(menus.catalog == null && menus.saves == null, "Menu opened campaign content or saves");
+                for (MenuId id : new MenuId[] {MenuId.TRAVEL, MenuId.SAVES}) {
+                    require(screenManager.getGameScreen(id.route) == null, "Unavailable journey screen was registered");
+                }
+                checkUnavailableJourneys();
                 clearPointer();
                 stage().setKeyboardFocus(null);
                 require(litLamps() == 0, "Idle lamps must be unlit");
                 checkLampRegions();
                 capture("terminal-idle.png");
-                require(button("Continue journey").isDisabled(), "Fresh game must disable Continue");
-                pointer("Continue journey", true);
-                require(mainVisible(), "Disabled Continue navigated");
-                pointer("New journey", false);
-                stage().setKeyboardFocus(button("Settings"));
-                require(litLamps() == 1 && button("New journey").isLampLit(), "Hover must take precedence over another focused button");
+                pointer("Settings", false);
+                stage().setKeyboardFocus(button("Credits"));
+                require(litLamps() == 1 && button("Settings").isLampLit(), "Hover must take precedence over another focused button");
                 checkLampRegions();
                 capture("terminal-1920.png");
                 pointer("Credits", true);
@@ -89,51 +94,43 @@ public final class TerminalMenuSmoke extends Main {
                 clearPointer();
                 stage().setKeyboardFocus(null);
                 stage().keyDown(Input.Keys.TAB);
-                require(stage().getKeyboardFocus() == button("New journey"), "Tab must skip disabled Continue");
-                require(button("New journey").isLampLit() && litLamps() == 1, "Keyboard focus lamp missing");
+                require(stage().getKeyboardFocus() == button("Create character"), "Tab must skip disabled Continue");
+                require(button("Create character").isLampLit() && litLamps() == 1, "Keyboard focus lamp missing");
                 checkLampRegions();
                 stage().keyDown(Input.Keys.ENTER);
                 break;
             case 3:
-                require(!mainVisible(), "Keyboard New journey did not open creation");
+                require(stage().getRoot().findActor("creation-composition") != null, "Keyboard Create character did not open");
                 menus.back();
-                pointer("Load journey", true);
-                break;
-            case 4:
-                require(!mainVisible() && !menus.saveMode, "Load journey did not open load slots");
-                menus.back();
+                checkUnavailableJourneys();
                 pointer("Settings", true);
                 break;
-            case 5:
+            case 4:
                 require(!mainVisible(), "Settings did not open");
-                CharacterRecord character = new CharacterRecord();
-                character.name = "Terminal test";
-                character.standardArray();
-                originalJourney = new Journey(character);
-                originalJourney.validate(menus.catalog);
-                menus.journey = originalJourney;
                 menus.settings.largerText = true;
                 menus.root(MenuId.MAIN);
                 resizeWindow(1280, 720);
                 break;
-            case 6:
-                require(!button("Continue journey").isDisabled(), "Returning journey must enable Continue");
-                pointer("Continue journey", false);
+            case 5:
+                checkUnavailableJourneys();
+                pointer("Settings", false);
                 capture("terminal-1280-large-text.png");
-                pointer("Continue journey", true);
+                pointer("Settings", true);
                 break;
-            case 7:
-                require(!mainVisible() && menus.journey == originalJourney, "Continue did not resume the journey");
+            case 6:
+                require(!mainVisible(), "Settings click failed after scaling");
                 menus.settings.largerText = false;
                 menus.root(MenuId.MAIN);
-                pointer("New journey", true);
-                require(dialog() != null && menus.journey == originalJourney, "New journey must confirm before replacing an existing one");
+                break;
+            case 7:
+                pointer("Quit to desktop", true);
+                require(dialog() != null, "Quit must show confirmation");
                 break;
             case 8:
                 stage().keyDown(Input.Keys.ESCAPE);
                 break;
             case 9:
-                require(dialog() == null && menus.journey == originalJourney, "Cancel must preserve the journey");
+                require(dialog() == null && mainVisible(), "Cancel must restore the menu");
                 resizeWindow(2560, 1080);
                 break;
             case 10:
@@ -185,11 +182,23 @@ public final class TerminalMenuSmoke extends Main {
                 checkComponents();
                 checkLampRegions();
                 require(Gdx.gl.glGetError() == GL20.GL_NO_ERROR, "OpenGL error");
-                Gdx.files.absolute(output() + "/result.txt").writeString("PASS: real Main startup; 33 shared component sprites; Manrope rendering; amber/espresso styles; idle/disabled lamp-off; hover/focus lamp-on; independent artwork; disabled/enabled Continue; six routes; hover/focus precedence; keyboard activation; confirmations/cancel; resize and click mapping at 1920x1080, 1280x720, 2560x1080, 900x600, 2560x1440, 3840x2160; larger text; hidden decorations; shared asset lifetime.\n", false);
+                Gdx.files.absolute(output() + "/result.txt").writeString("PASS: real Main startup; 33 shared component sprites; Manrope rendering; amber/espresso styles; idle/disabled lamp-off; hover/focus lamp-on; independent artwork; Create character navigation; disabled Continue/Load; retained basic preview assets; Settings/Credits/Quit; hover/focus precedence; keyboard activation; confirmations/cancel; resize and click mapping at 1920x1080, 1280x720, 2560x1080, 900x600, 2560x1440, 3840x2160; larger text; hidden decorations; shared asset lifetime.\n", false);
                 System.out.println("TERMINAL_MENU_SMOKE_PASSED");
                 Gdx.app.exit();
                 break;
             default: break;
+        }
+    }
+
+    private void checkUnavailableJourneys() {
+        for (String name : new String[] {"Continue journey", "Load journey"}) {
+            require(button(name).isDisabled(), name + " must be disabled without campaign data");
+            pointer(name, true);
+            require(mainVisible() && dialog() == null, "Disabled action navigated: " + name);
+            stage().setKeyboardFocus(button(name));
+            stage().keyDown(Input.Keys.ENTER);
+            stage().keyDown(Input.Keys.SPACE);
+            require(mainVisible() && dialog() == null && menus.journey == null, "Keyboard activated disabled action: " + name);
         }
     }
 
@@ -222,7 +231,7 @@ public final class TerminalMenuSmoke extends Main {
             require(region.getRegionWidth() == size[0] && region.getRegionHeight() == size[1], "Incorrect sprite bounds: " + entry.name);
         }
         require(menuTheme.skin.get(Label.LabelStyle.class).fontColor.equals(MenuTheme.AMBER), "Dark-panel text must be amber");
-        require(button("New journey").getStyle().fontColor.equals(MenuTheme.ESPRESSO), "Enamel text must be espresso");
+        require(button("Create character").getStyle().fontColor.equals(MenuTheme.ESPRESSO), "Enamel text must be espresso");
         require(assetManager.getDependencies(MenuAssets.font("body")).contains("ui/Menus/Manrope-Regular.ttf.gen", false)
             && assetManager.getDependencies(MenuAssets.font("terminal-button")).contains("ui/Menus/Manrope-SemiBold.ttf.gen", false),
             "Menu fonts must be generated from the bundled Manrope sources");

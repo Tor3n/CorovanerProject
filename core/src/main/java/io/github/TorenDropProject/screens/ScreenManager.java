@@ -22,6 +22,8 @@ public class ScreenManager {
         modalScreens = new ArrayList<>();
     }
 
+    public GameScreen getCurrentScreen() { return currentScreen; }
+
     public void addGameScreen(String name, GameScreen gameScreen) {
         this.gameScreens.put(name, gameScreen);
     }

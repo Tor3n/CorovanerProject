@@ -1,21 +1,26 @@
 # Local maps and battle controls
 
+**Archived prototype documentation.** As of 2026-11-22 only the
+[mountinPass character-preview fixture](../../assets/maps/README.md) is retained.
+The other map files and campaign catalog described below were removed. Historical
+screenshots are engineering records, not approved visual references.
+
 Three editable 64 × 64 isometric maps, using the same 64 × 32 ground tiles and
 six external tilesets as `mountinPass.tmx`. No new textures or dependencies.
 
 | Location | Layout | Map | Preview |
 | --- | --- | --- | --- |
-| Forest Crossroads | Four road approaches, wooded clearings, and a side trail to a caravan camp with tents, supplies, and a fire pit. | [forestCrossroads.tmx](../../assets/maps/forestCrossroads.tmx) | [Screenshot](forestCrossroads.png) |
-| Abandoned Quarry | A raised western shelf, exposed stone seams, two routes through the quarry floor, and an abandoned work yard. | [abandonedQuarry.tmx](../../assets/maps/abandonedQuarry.tmx) | [Screenshot](abandonedQuarry.png) |
-| Forgotten Graveyard | Broken fences, burial rows, a central aisle, a memorial clearing, and an outer woodland trail. | [forgottenGraveyard.tmx](../../assets/maps/forgottenGraveyard.tmx) | [Screenshot](forgottenGraveyard.png) |
+| Forest Crossroads | Four road approaches, wooded clearings, and a side trail to a caravan camp with tents, supplies, and a fire pit. | `assets/maps/forestCrossroads.tmx` | [Screenshot](forestCrossroads.png) |
+| Abandoned Quarry | A raised western shelf, exposed stone seams, two routes through the quarry floor, and an abandoned work yard. | `assets/maps/abandonedQuarry.tmx` | [Screenshot](abandonedQuarry.png) |
+| Forgotten Graveyard | Broken fences, burial rows, a central aisle, a memorial clearing, and an outer woodland trail. | `assets/maps/forgottenGraveyard.tmx` | [Screenshot](forgottenGraveyard.png) |
 
 The remaining frontier destinations also have their own local maps:
 
 | Destination | Layout | Map | In-game capture |
 | --- | --- | --- | --- |
-| Mercy Crossing | Fenced caravan trading camp, market shelters, stores and a braced water tower. | [mercyCrossing.tmx](../../assets/maps/mercyCrossing.tmx) | [World](in-game-mercy.png) |
-| Saint's Relay | Communications mast, service shelter, supply yard and rocky western boundary. | [saintsRelay.tmx](../../assets/maps/saintsRelay.tmx) | [World](in-game-relay.png) |
-| The Salt Graves | Pale salt terrain, dark burial crosses, intersecting paths and a memorial. | [saltGraves.tmx](../../assets/maps/saltGraves.tmx) | [World](in-game-salt.png) |
+| Mercy Crossing | Fenced caravan trading camp, market shelters, stores and a braced water tower. | `assets/maps/mercyCrossing.tmx` | [World](in-game-mercy.png) |
+| Saint's Relay | Communications mast, service shelter, supply yard and rocky western boundary. | `assets/maps/saintsRelay.tmx` | [World](in-game-relay.png) |
+| The Salt Graves | Pale salt terrain, dark burial crosses, intersecting paths and a memorial. | `assets/maps/saltGraves.tmx` | [World](in-game-salt.png) |
 
 Start a journey to enter Mercy Crossing immediately. The existing roads from
 Blackwire Pass lead to Saint's Relay and the Salt Graves. Travel controls and
@@ -129,6 +134,6 @@ waypoint arrival, unreachable targets, cliff avoidance and diagonal clearance.
 
 Current full-map screenshots for every `.tmx`, including Mercy Crossing with
 the wasteland tileset, are indexed in [assets/maps/README.md](../../assets/maps/README.md).
-See [tileset analysis](../../assets/WASTELAND_TILESET.md) for the curated ground
+See `assets/WASTELAND_TILESET.md` for the curated ground
 palette and the compatible world anchors/collision metadata. Older captures
 in this documentation directory record previous artwork.

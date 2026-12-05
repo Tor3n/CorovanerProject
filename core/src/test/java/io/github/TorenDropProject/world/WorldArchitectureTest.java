@@ -109,7 +109,7 @@ public class WorldArchitectureTest {
     @Test public void instancesAreIndependentAndRemovingActorsDoesNotDisposeSharedModel() {
         final boolean[] disposed = {false};
         Model model = new Model() { @Override public void dispose() { disposed[0] = true; super.dispose(); } };
-        CharacterFactory factory = new CharacterFactory(CharacterDefinition.VAULT_DWELLER, model);
+        CharacterFactory factory = new CharacterFactory(CharacterDefinition.PROTAGONIST, model);
         Entity a = factory.create(1,0,-1,true), b = factory.create(3,0,-3,false);
         ModelComponent ma = a.getComponent(ModelComponent.class), mb = b.getComponent(ModelComponent.class);
         assertSame(ma.instance.model,mb.instance.model);

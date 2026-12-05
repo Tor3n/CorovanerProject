@@ -94,6 +94,18 @@ tasks.register('terminalMenuSmoke', JavaExec) {
   if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
 }
 
+// Real creation-screen input, portrait ownership and reference-size captures.
+tasks.register('characterCreationSmoke', JavaExec) {
+  group = 'verification'
+  description = 'Exercise and capture the reusable character-creation mockup.'
+  dependsOn testClasses
+  classpath = sourceSets.test.runtimeClasspath
+  mainClass = 'io.github.TorenDropProject.CharacterCreationSmoke'
+  workingDir = rootProject.file('assets').path
+  systemProperty 'creationSmoke.output', layout.buildDirectory.dir('creation-smoke').get().asFile.absolutePath
+  if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
+}
+
 // Main's full startup queue and actual CharacterPreviewScreen, with no visible window.
 tasks.register('characterApplicationSmoke', JavaExec) {
   group = 'verification'
@@ -190,4 +202,28 @@ startScripts.classpath = project.tasks.jar.outputs.files
 
 if(enableGraalNative == 'true') {
   apply from: file("nativeimage.gradle")
+}
+
+// Inspector over the same reusable menu screens used by normal startup.
+tasks.register('previewMenus', JavaExec) {
+  group = 'application'
+  description = 'Launch Menus preview builder with live element visibility and captures.'
+  dependsOn classes
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = application.mainClass
+  workingDir = rootProject.file('assets').path
+  systemProperty 'corovaner.menuPreview', 'true'
+  systemProperty 'corovaner.menuPreview.output', layout.buildDirectory.dir('menu-preview').get().asFile.absolutePath
+  if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
+}
+
+tasks.register('menuPreviewSmoke', JavaExec) {
+  group = 'verification'
+  description = 'Exercise live menu preview navigation, visibility and screenshot export.'
+  dependsOn testClasses
+  classpath = sourceSets.test.runtimeClasspath
+  mainClass = 'io.github.TorenDropProject.MenuPreviewSmoke'
+  workingDir = rootProject.file('assets').path
+  systemProperty 'corovaner.menuPreview.output', layout.buildDirectory.dir('menu-preview-smoke').get().asFile.absolutePath
+  if (os.contains('mac')) jvmArgs += '-XstartOnFirstThread'
 }

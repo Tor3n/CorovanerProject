@@ -7,8 +7,8 @@ import com.badlogic.gdx.backends.lwjgl3.*;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.*;
-import com.badlogic.gdx.graphics.g3d.Model;
-import com.badlogic.gdx.graphics.g3d.loader.ObjLoader;
+import net.mgsx.gltf.scene3d.scene.SceneAsset;
+import net.mgsx.gltf.loaders.glb.GLBAssetLoader;
 import com.badlogic.gdx.graphics.glutils.FrameBuffer;
 import com.badlogic.gdx.maps.tiled.*;
 import com.badlogic.gdx.math.Vector3;
@@ -30,12 +30,12 @@ public class MapScreenshots extends ApplicationAdapter {
         InternalFileHandleResolver resolver = new InternalFileHandleResolver();
         assets.setLoader(TiledMap.class, new TmxMapLoader(resolver));
         assets.setLoader(WorldMap.class, new WorldMapLoader(resolver));
-        assets.setLoader(Model.class, ".obj", new ObjLoader(resolver));
+        assets.setLoader(SceneAsset.class, ".glb", new GLBAssetLoader());
         maps = Gdx.files.local("maps").list(".world.json");
         Arrays.sort(maps, (a, b) -> a.name().compareTo(b.name()));
         if (maps.length != Gdx.files.local("maps").list(".tmx").length) throw new AssertionError("A map lacks a world descriptor");
         for (FileHandle map : maps) assets.load(map.path(), WorldMap.class);
-        assets.load(CharacterDefinition.VAULT_DWELLER.modelPath, Model.class);
+        assets.load(CharacterDefinition.PROTAGONIST.modelPath, SceneAsset.class);
         framebuffer = new FrameBuffer(Pixmap.Format.RGBA8888, WIDTH, HEIGHT, true);
         labels = new SpriteBatch(); font = new BitmapFont(); font.getData().setScale(2);
     }
@@ -47,8 +47,8 @@ public class MapScreenshots extends ApplicationAdapter {
         for (Vector3 spawn : map.spawns) {
             if (!map.grid.canStand(spawn.x, spawn.z, .2f, spawn.y)) throw new AssertionError("Blocked spawn: " + descriptor);
         }
-        CharacterFactory factory = new CharacterFactory(CharacterDefinition.VAULT_DWELLER,
-            assets.get(CharacterDefinition.VAULT_DWELLER.modelPath, Model.class));
+        CharacterFactory factory = new CharacterFactory(CharacterDefinition.PROTAGONIST,
+            assets.get(CharacterDefinition.PROTAGONIST.modelPath, SceneAsset.class));
         BattleSession session = new BattleSession(map, factory, false);
         WorldCameraRig rig = new WorldCameraRig(); rig.resize(WIDTH, HEIGHT);
         WorldRenderer renderer = new WorldRenderer(rig, session);

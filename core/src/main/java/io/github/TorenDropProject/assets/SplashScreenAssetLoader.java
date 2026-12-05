@@ -1,18 +1,10 @@
 package io.github.TorenDropProject.assets;
 
 import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import net.mgsx.gltf.loaders.glb.GLBAssetLoader;
-import net.mgsx.gltf.scene3d.scene.SceneAsset;
-import com.badlogic.gdx.maps.tiled.TiledMap;
-import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import io.github.TorenDropProject.Main;
 import io.github.TorenDropProject.menus.MenuAssets;
-import io.github.TorenDropProject.characters.CharacterDefinition;
-import io.github.TorenDropProject.world.WorldMap;
-import io.github.TorenDropProject.world.WorldMapLoader;
 
 public class SplashScreenAssetLoader {
 
@@ -23,18 +15,8 @@ public class SplashScreenAssetLoader {
     }
 
     public SplashScreenAssetLoader loadAssets() {
-        InternalFileHandleResolver resolver = new InternalFileHandleResolver();
-        assetManager.setLoader(TiledMap.class, new TmxMapLoader(resolver));
-        assetManager.setLoader(SceneAsset.class, ".glb", new GLBAssetLoader());
-        assetManager.setLoader(WorldMap.class, new WorldMapLoader(resolver));
-        assetManager.setLoader(FrontierCatalog.class, new FrontierCatalog.Loader(resolver));
-
         MenuAssets.queue(assetManager);
-        assetManager.load(CharacterDefinition.PROTAGONIST.modelPath, SceneAsset.class);
-        assetManager.load("grassland_tiles.png", Texture.class);
-        // The catalog declares each destination WorldMap and its Tiled/texture dependencies.
-        assetManager.load(FrontierCatalog.PATH, FrontierCatalog.class);
-
+        CharacterPreviewAssets.queue(assetManager);
         return this;
     }
 

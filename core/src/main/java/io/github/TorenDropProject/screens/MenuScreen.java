@@ -45,6 +45,8 @@ public class MenuScreen implements GameScreen {
             }
         });
     }
+    public Stage getStage() { return stage; }
+
     @Override public void show() {
         theme.apply(settings);
         resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());

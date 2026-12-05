@@ -27,6 +27,8 @@ public final class MenuTheme implements Disposable {
     public final TextureRegion pixel;
     public final CoffeeEnamelAssets components;
     public final TerminalMenuAssets terminal;
+    public final CreationAssets creation;
+    public final BitmapFont creationBody, creationHeading, creationTitle, creationCounter;
     private final BitmapFont body, mono;
 
     public MenuTheme(AssetManager assets) {
@@ -34,6 +36,11 @@ public final class MenuTheme implements Disposable {
         mono = assets.get(MenuAssets.font("mono"), BitmapFont.class);
         components = new CoffeeEnamelAssets(assets);
         terminal = new TerminalMenuAssets(assets, components);
+        creation = new CreationAssets(assets);
+        creationBody = assets.get(MenuAssets.font("creation-body"), BitmapFont.class);
+        creationHeading = assets.get(MenuAssets.font("creation-heading"), BitmapFont.class);
+        creationTitle = assets.get(MenuAssets.font("creation-title"), BitmapFont.class);
+        creationCounter = assets.get(MenuAssets.font("creation-counter"), BitmapFont.class);
         Pixmap image = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         image.setColor(Color.WHITE);
         image.fill();

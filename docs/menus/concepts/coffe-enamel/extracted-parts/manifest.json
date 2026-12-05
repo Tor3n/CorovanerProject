@@ -1,0 +1,467 @@
+{
+  "source": "../character-creation-empty-assembly.png",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "coordinate_origin": "top-left",
+  "pixel_exact_reassembly": true,
+  "parts": [
+    {
+      "name": "outer-frame-and-backing",
+      "file": "outer-frame-and-backing.png",
+      "x": 0,
+      "y": 0,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "name": "header-backing",
+      "file": "header-backing.png",
+      "x": 37,
+      "y": 28,
+      "width": 1602,
+      "height": 65
+    },
+    {
+      "name": "footer-backing",
+      "file": "footer-backing.png",
+      "x": 38,
+      "y": 858,
+      "width": 1601,
+      "height": 58
+    },
+    {
+      "name": "character-panel",
+      "file": "character-panel.png",
+      "x": 44,
+      "y": 283,
+      "width": 308,
+      "height": 557
+    },
+    {
+      "name": "middle-panel",
+      "file": "middle-panel.png",
+      "x": 382,
+      "y": 295,
+      "width": 543,
+      "height": 539
+    },
+    {
+      "name": "points-panel-backing",
+      "file": "points-panel-backing.png",
+      "x": 987,
+      "y": 129,
+      "width": 259,
+      "height": 159
+    },
+    {
+      "name": "artwork-panel",
+      "file": "artwork-panel.png",
+      "x": 1276,
+      "y": 110,
+      "width": 348,
+      "height": 338
+    },
+    {
+      "name": "description-panel",
+      "file": "description-panel.png",
+      "x": 988,
+      "y": 475,
+      "width": 636,
+      "height": 362
+    },
+    {
+      "name": "inner-rim",
+      "file": "inner-rim.png",
+      "x": 30,
+      "y": 21,
+      "width": 1616,
+      "height": 902
+    },
+    {
+      "name": "header-name-plate",
+      "file": "header-name-plate.png",
+      "x": 61,
+      "y": 26,
+      "width": 457,
+      "height": 65
+    },
+    {
+      "name": "header-dark-display",
+      "file": "header-dark-display.png",
+      "x": 523,
+      "y": 27,
+      "width": 483,
+      "height": 62
+    },
+    {
+      "name": "header-toggle-enamel",
+      "file": "header-toggle-enamel.png",
+      "x": 1093,
+      "y": 31,
+      "width": 153,
+      "height": 54
+    },
+    {
+      "name": "header-toggle-dark",
+      "file": "header-toggle-dark.png",
+      "x": 1246,
+      "y": 31,
+      "width": 128,
+      "height": 54
+    },
+    {
+      "name": "category-1-1",
+      "file": "category-1-1.png",
+      "x": 45,
+      "y": 101,
+      "width": 235,
+      "height": 55
+    },
+    {
+      "name": "category-1-2",
+      "file": "category-1-2.png",
+      "x": 283,
+      "y": 101,
+      "width": 233,
+      "height": 55
+    },
+    {
+      "name": "category-1-3",
+      "file": "category-1-3.png",
+      "x": 519,
+      "y": 101,
+      "width": 216,
+      "height": 55
+    },
+    {
+      "name": "category-1-4",
+      "file": "category-1-4.png",
+      "x": 738,
+      "y": 101,
+      "width": 225,
+      "height": 55
+    },
+    {
+      "name": "category-2-1",
+      "file": "category-2-1.png",
+      "x": 45,
+      "y": 160,
+      "width": 235,
+      "height": 55
+    },
+    {
+      "name": "category-2-2",
+      "file": "category-2-2.png",
+      "x": 283,
+      "y": 160,
+      "width": 233,
+      "height": 55
+    },
+    {
+      "name": "category-2-3",
+      "file": "category-2-3.png",
+      "x": 519,
+      "y": 160,
+      "width": 216,
+      "height": 55
+    },
+    {
+      "name": "category-2-4",
+      "file": "category-2-4.png",
+      "x": 738,
+      "y": 160,
+      "width": 225,
+      "height": 55
+    },
+    {
+      "name": "character-header-enamel",
+      "file": "character-header-enamel.png",
+      "x": 39,
+      "y": 226,
+      "width": 317,
+      "height": 50
+    },
+    {
+      "name": "middle-header-enamel",
+      "file": "middle-header-enamel.png",
+      "x": 371,
+      "y": 226,
+      "width": 592,
+      "height": 59
+    },
+    {
+      "name": "points-display-1",
+      "file": "points-display-1.png",
+      "x": 991,
+      "y": 138,
+      "width": 141,
+      "height": 68
+    },
+    {
+      "name": "points-selector-housing-1",
+      "file": "points-selector-housing-1.png",
+      "x": 1136,
+      "y": 138,
+      "width": 105,
+      "height": 68
+    },
+    {
+      "name": "points-selector-1-1",
+      "file": "points-selector-1-1.png",
+      "x": 1153,
+      "y": 146,
+      "width": 36,
+      "height": 52
+    },
+    {
+      "name": "points-selector-1-2",
+      "file": "points-selector-1-2.png",
+      "x": 1190,
+      "y": 146,
+      "width": 38,
+      "height": 52
+    },
+    {
+      "name": "points-display-2",
+      "file": "points-display-2.png",
+      "x": 991,
+      "y": 210,
+      "width": 141,
+      "height": 68
+    },
+    {
+      "name": "points-selector-housing-2",
+      "file": "points-selector-housing-2.png",
+      "x": 1136,
+      "y": 210,
+      "width": 105,
+      "height": 68
+    },
+    {
+      "name": "points-selector-2-1",
+      "file": "points-selector-2-1.png",
+      "x": 1153,
+      "y": 218,
+      "width": 36,
+      "height": 52
+    },
+    {
+      "name": "points-selector-2-2",
+      "file": "points-selector-2-2.png",
+      "x": 1190,
+      "y": 218,
+      "width": 38,
+      "height": 52
+    },
+    {
+      "name": "vent-insert",
+      "file": "vent-insert.png",
+      "x": 998,
+      "y": 320,
+      "width": 238,
+      "height": 125
+    },
+    {
+      "name": "middle-scroll-track",
+      "file": "middle-scroll-track.png",
+      "x": 933,
+      "y": 289,
+      "width": 30,
+      "height": 552
+    },
+    {
+      "name": "middle-scroll-up",
+      "file": "middle-scroll-up.png",
+      "x": 935,
+      "y": 294,
+      "width": 25,
+      "height": 29
+    },
+    {
+      "name": "middle-scroll-thumb",
+      "file": "middle-scroll-thumb.png",
+      "x": 938,
+      "y": 327,
+      "width": 21,
+      "height": 87
+    },
+    {
+      "name": "middle-scroll-long-enamel",
+      "file": "middle-scroll-long-enamel.png",
+      "x": 937,
+      "y": 414,
+      "width": 22,
+      "height": 366
+    },
+    {
+      "name": "middle-scroll-down",
+      "file": "middle-scroll-down.png",
+      "x": 935,
+      "y": 781,
+      "width": 25,
+      "height": 29
+    },
+    {
+      "name": "middle-scroll-bottom",
+      "file": "middle-scroll-bottom.png",
+      "x": 935,
+      "y": 810,
+      "width": 25,
+      "height": 29
+    },
+    {
+      "name": "description-scroll-track",
+      "file": "description-scroll-track.png",
+      "x": 1598,
+      "y": 487,
+      "width": 34,
+      "height": 352
+    },
+    {
+      "name": "description-scroll-up",
+      "file": "description-scroll-up.png",
+      "x": 1601,
+      "y": 493,
+      "width": 28,
+      "height": 31
+    },
+    {
+      "name": "description-scroll-enamel",
+      "file": "description-scroll-enamel.png",
+      "x": 1602,
+      "y": 528,
+      "width": 26,
+      "height": 258
+    },
+    {
+      "name": "description-scroll-down",
+      "file": "description-scroll-down.png",
+      "x": 1600,
+      "y": 800,
+      "width": 29,
+      "height": 33
+    },
+    {
+      "name": "footer-left-button",
+      "file": "footer-left-button.png",
+      "x": 57,
+      "y": 858,
+      "width": 239,
+      "height": 58
+    },
+    {
+      "name": "footer-middle-button",
+      "file": "footer-middle-button.png",
+      "x": 727,
+      "y": 858,
+      "width": 224,
+      "height": 58
+    },
+    {
+      "name": "footer-right-button",
+      "file": "footer-right-button.png",
+      "x": 1372,
+      "y": 856,
+      "width": 248,
+      "height": 60
+    },
+    {
+      "name": "footer-lamp",
+      "file": "footer-lamp.png",
+      "x": 1377,
+      "y": 860,
+      "width": 43,
+      "height": 48
+    },
+    {
+      "name": "hinge-01",
+      "file": "hinge-01.png",
+      "x": 7,
+      "y": 124,
+      "width": 34,
+      "height": 72
+    },
+    {
+      "name": "hinge-02",
+      "file": "hinge-02.png",
+      "x": 7,
+      "y": 329,
+      "width": 34,
+      "height": 69
+    },
+    {
+      "name": "hinge-03",
+      "file": "hinge-03.png",
+      "x": 6,
+      "y": 756,
+      "width": 35,
+      "height": 75
+    },
+    {
+      "name": "hinge-04",
+      "file": "hinge-04.png",
+      "x": 1621,
+      "y": 140,
+      "width": 27,
+      "height": 59
+    },
+    {
+      "name": "hinge-05",
+      "file": "hinge-05.png",
+      "x": 1620,
+      "y": 363,
+      "width": 28,
+      "height": 60
+    },
+    {
+      "name": "hinge-06",
+      "file": "hinge-06.png",
+      "x": 1631,
+      "y": 528,
+      "width": 32,
+      "height": 80
+    },
+    {
+      "name": "hinge-07",
+      "file": "hinge-07.png",
+      "x": 1630,
+      "y": 751,
+      "width": 34,
+      "height": 78
+    },
+    {
+      "name": "chassis-fastener-top-left",
+      "file": "chassis-fastener-top-left.png",
+      "x": 10,
+      "y": 10,
+      "width": 35,
+      "height": 35
+    },
+    {
+      "name": "chassis-fastener-top-right",
+      "file": "chassis-fastener-top-right.png",
+      "x": 1627,
+      "y": 10,
+      "width": 35,
+      "height": 35
+    },
+    {
+      "name": "chassis-fastener-bottom-left",
+      "file": "chassis-fastener-bottom-left.png",
+      "x": 10,
+      "y": 895,
+      "width": 35,
+      "height": 35
+    },
+    {
+      "name": "chassis-fastener-bottom-right",
+      "file": "chassis-fastener-bottom-right.png",
+      "x": 1627,
+      "y": 895,
+      "width": 35,
+      "height": 35
+    }
+  ]
+}
